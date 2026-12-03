@@ -1,1 +1,60 @@
-<p>sidebar works!</p>
+
+<aside class="sidebar">
+
+  <div class="brand">
+    <span class="brand-icon">💜</span>
+    <h3>BTS WORLD</h3>
+  </div>
+
+  <p class="menu-label">MENU</p>
+
+  <button
+    class="nav-link"
+    [class.active]="currentSection === 'Home'"
+    (click)="showSection('Home')">
+    🏠 Home
+  </button>
+
+  <button
+    class="nav-link"
+    [class.active]="currentSection === 'Members'"
+    (click)="showSection('Members')">
+    👥 Members
+  </button>
+
+  <button
+    class="nav-link"
+    [class.active]="currentSection === 'Albums'"
+    (click)="showSection('Albums')">
+    💿 Albums
+  </button>
+
+  <button
+    class="nav-link"
+    [class.active]="currentSection === 'Favorites'"
+    (click)="showSection('Favorites')">
+    ❤️ Favorites
+  </button>
+
+  <hr />
+
+  <p class="menu-label">BTS ALBUMS</p>
+
+  @for (album of albums; track album.id) {
+    <button
+      class="album-menu"
+      [class.album-active]="selectedAlbum?.id === album.id"
+      (click)="selectAlbum(album)">
+
+      <span>🎵</span>
+      <span>{{ album.name }}</span>
+
+    </button>
+  }
+
+  <div class="sidebar-footer">
+    <h6>💜 BTS ARMY</h6>
+    <small>Forever Together</small>
+  </div>
+
+</aside>

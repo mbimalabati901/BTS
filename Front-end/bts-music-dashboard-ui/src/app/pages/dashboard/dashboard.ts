@@ -3,9 +3,14 @@ import { Component, ElementRef, inject, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Album, Song } from '../../models/music.model';
 import { Music } from '../../services/music';
+import { Sidebar } from '../../components/sidebar/sidebar';
+import { Header } from '../../components/header/header';
+import { Footer } from '../../components/footer/footer';
+
 
 @Component({
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule,Sidebar, Header, Footer],
+  standalone: true,
   selector: 'app-dashboard',
   styleUrl: './dashboard.scss',
   templateUrl: './dashboard.html',
@@ -159,4 +164,8 @@ export class Dashboard {
       album.songs.filter((song) => this.favorites.includes(song.id)),
     );
   }
+  onAlbumSelected(album: any): void {
+  this.selectAlbum(album);
+  this.showSection('Albums');
+}
 }

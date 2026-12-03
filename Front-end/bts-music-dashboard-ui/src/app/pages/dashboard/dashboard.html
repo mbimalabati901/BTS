@@ -1,124 +1,40 @@
-<div class="app-wrapper" [attr.data-theme]="currentTheme" [attr.data-mode]="appearanceMode">
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-    <div class="brand">
-      <span class="brand-icon">💜</span>
-      <h3>BTS WORLD</h3>
-    </div>
 
-    <p class="menu-label">MENU</p>
+<div class="app-wrapper"
+     [attr.data-theme]="currentTheme"
+     [attr.data-mode]="appearanceMode">
 
-    <button
-      class="nav-link"
-      [class.active]="currentSection === 'Home'"
-      (click)="showSection('Home')"
-    >
-      🏠 Home
-    </button>
+  <!-- SIDEBAR COMPONENT -->
+  <app-sidebar
+    [currentSection]="currentSection"
+    [albums]="albums"
+    [selectedAlbum]="selectedAlbum"
+    (sectionChange)="showSection($event)"
+    (albumSelected)="onAlbumSelected($event)">
+  </app-sidebar>
 
-    <button
-      class="nav-link"
-      [class.active]="currentSection === 'Members'"
-      (click)="showSection('Members')"
-    >
-      👥 Members
-    </button>
-
-    <button
-      class="nav-link"
-      [class.active]="currentSection === 'Albums'"
-      (click)="showSection('Albums')"
-    >
-      💿 Albums
-    </button>
-
-    <button
-      class="nav-link"
-      [class.active]="currentSection === 'Favorites'"
-      (click)="showSection('Favorites')"
-    >
-      ❤️ Favorites
-    </button>
-
-    <hr />
-
-    <p class="menu-label">BTS ALBUMS</p>
-
-    @for (album of albums; track album.id) {
-      <button
-        class="album-menu"
-        [class.album-active]="selectedAlbum?.id === album.id"
-        (click)="selectAlbum(album); showSection('Albums')"
-      >
-        <span>🎵</span>
-        <span>{{ album.name }}</span>
-      </button>
-    }
-
-    <div class="sidebar-footer">
-      <h6>💜 BTS ARMY</h6>
-      <small>Forever Together</small>
-    </div>
-  </aside>
 
   <!-- MAIN CONTENT -->
   <main class="main-content">
-    <!-- TOP NAVBAR -->
 
-    <header class="top-navbar">
-      <!-- LEFT SIDE -->
-      <div class="navbar-title">
-        <h5>Welcome, ARMY 💜</h5>
-        <small>Discover the world of BTS music</small>
-      </div>
+    <!-- HEADER COMPONENT -->
+    <app-header
+      [themeOptions]="themeOptions"
+      [currentTheme]="currentTheme"
+      [appearanceMode]="appearanceMode"
+      [searchText]="searchText"
+      (themeChange)="setTheme($event)"
+      (appearanceToggle)="toggleAppearance()"
+      (searchTextChange)="searchText = $event">
+    </app-header>
 
-      <!-- RIGHT SIDE ACTIONS -->
-      <div class="navbar-actions">
-        <!-- COLOR THEME SWITCHER -->
-        <div class="theme-switcher">
-          @for (theme of themeOptions; track theme.id) {
-            <button
-              type="button"
-              class="theme-color"
-              [class.theme-selected]="currentTheme === theme.id"
-              [style.background]="theme.color"
-              [title]="theme.name + ' Theme'"
-              [attr.aria-label]="theme.name + ' Theme'"
-              [attr.aria-pressed]="currentTheme === theme.id"
-              (click)="setTheme(theme.id)"
-            ></button>
-          }
-        </div>
-
-        <!-- DARK / LIGHT BUTTON -->
-        <button
-          type="button"
-          class="mode-toggle"
-          (click)="toggleAppearance()"
-          [title]="appearanceMode === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
-        >
-          <span class="mode-icon">
-            {{ appearanceMode === 'dark' ? '☀️' : '🌙' }}
-          </span>
-
-          <span class="mode-text">
-            {{ appearanceMode === 'dark' ? 'Light Mode' : 'Dark Mode' }}
-          </span>
-        </button>
-
-        <!-- SEARCH BOX -->
-        <div class="search-box">
-          <span>🔍</span>
-
-          <input type="text" placeholder="Search albums or songs..." [(ngModel)]="searchText" />
-        </div>
-      </div>
-    </header>
 
     <!-- HOME SECTION -->
     @if (currentSection === 'Home') {
+
       <section class="hero-section">
+
         <div class="hero-content">
+
           <span class="hero-tag">✨ BTS MUSIC UNIVERSE</span>
 
           <h1>
@@ -127,11 +43,15 @@
           </h1>
 
           <p>
-            Seven members, one dream, countless memories. Let's explore the music that connects us
-            forever.
+            Seven members, one dream, countless memories.
+            Let's explore the music that connects us forever.
           </p>
 
-          <button class="explore-btn" (click)="showSection('Albums')">Explore Albums →</button>
+          <button class="explore-btn"
+                  (click)="showSection('Albums')">
+            Explore Albums →
+          </button>
+
         </div>
 
         <div class="hero-decoration">
@@ -139,10 +59,13 @@
           <span>✨</span>
           <span>🌙</span>
         </div>
+
       </section>
+
 
       <!-- STATISTICS -->
       <div class="row g-3 stats-row">
+
         <div class="col-md-4">
           <div class="stat-card">
             <span>👑</span>
@@ -172,10 +95,13 @@
             </div>
           </div>
         </div>
+
       </div>
 
-      <!-- MEMBERS -->
+
+      <!-- HOME MEMBERS -->
       <section class="content-section">
+
         <div class="section-heading">
           <div>
             <h2>Meet The Legends 💜</h2>
@@ -185,29 +111,39 @@
           <span class="section-count">OT7</span>
         </div>
 
-        <div class="row g-3">
+        <div class="members-grid home-members-grid">
+
           @for (member of members; track member.name) {
-            <div class="col-6 col-md-4 col-xl">
-              <div class="member-card">
-                <div class="member-image">
-                  <img [src]="member.image" [alt]="member.name" />
 
-                  <div class="member-overlay">
-                    <span>💜</span>
-                  </div>
+            <article class="member-card">
+
+              <div class="member-image">
+                <img [src]="member.image"
+                     [alt]="member.name"
+                     loading="lazy" />
+
+                <div class="member-overlay">
+                  <span>💜</span>
                 </div>
+              </div>
 
+              <div class="member-details">
                 <h5>{{ member.name }}</h5>
-
                 <small>{{ member.role }}</small>
               </div>
-            </div>
+
+            </article>
+
           }
+
         </div>
+
       </section>
 
-      <!-- ALBUMS -->
+
+      <!-- HOME ALBUMS -->
       <section class="content-section">
+
         <div class="section-heading">
           <div>
             <h2>Featured Albums 🎵</h2>
@@ -216,32 +152,47 @@
         </div>
 
         <div class="row g-3">
+
           @for (album of filteredAlbums; track album.id) {
+
             <div class="col-6 col-md-4 col-xl-3">
-              <div class="album-card" (click)="selectAlbum(album); showSection('Albums')">
+
+              <div class="album-card"
+                   (click)="selectAlbum(album); showSection('Albums')">
+
                 <div class="album-cover">
                   <img [src]="album.cover" [alt]="album.name" />
-
                   <div class="album-play">▶</div>
                 </div>
 
                 <h6>{{ album.name }}</h6>
 
-                <small>{{ album.year }} • {{ album.songs.length }} featured tracks</small>
+                <small>
+                  {{ album.year }} • {{ album.songs.length }} featured tracks
+                </small>
+
               </div>
+
             </div>
+
           }
+
         </div>
 
         @if (filteredAlbums.length === 0) {
           <p class="empty-message">No matching albums found.</p>
         }
+
       </section>
+
     }
+
 
     <!-- MEMBERS SECTION -->
     @if (currentSection === 'Members') {
+
       <section class="content-section">
+
         <div class="section-heading">
           <div>
             <h2>Meet All Seven Members 💜</h2>
@@ -249,23 +200,44 @@
           </div>
         </div>
 
-        <div class="row g-4">
+        <div class="members-grid all-members-grid">
+
           @for (member of members; track member.name) {
-            <div class="col-6 col-md-4 col-lg-3">
-              <div class="member-card">
-                <img [src]="member.image" [alt]="member.name" />
+
+            <article class="member-card">
+
+              <div class="member-image">
+                <img [src]="member.image"
+                     [alt]="member.name"
+                     loading="lazy" />
+
+                <div class="member-overlay">
+                  <span>💜</span>
+                </div>
+              </div>
+
+              <div class="member-details">
                 <h5>{{ member.name }}</h5>
                 <p>{{ member.role }}</p>
+                <span class="member-badge">BTS MEMBER</span>
               </div>
-            </div>
+
+            </article>
+
           }
+
         </div>
+
       </section>
+
     }
 
-    <!-- ALBUM SECTION -->
+
+    <!-- ALBUMS SECTION -->
     @if (currentSection === 'Albums') {
+
       <section class="content-section">
+
         <div class="section-heading">
           <div>
             <h2>BTS Album Library 💿</h2>
@@ -274,13 +246,15 @@
         </div>
 
         <div class="row g-3">
+
           <div class="col-md-5">
+
             @for (album of filteredAlbums; track album.id) {
-              <div
-                class="library-album"
-                [class.selected]="selectedAlbum?.id === album.id"
-                (click)="selectAlbum(album)"
-              >
+
+              <div class="library-album"
+                   [class.selected]="selectedAlbum?.id === album.id"
+                   (click)="selectAlbum(album)">
+
                 <img [src]="album.cover" [alt]="album.name" />
 
                 <div>
@@ -289,21 +263,31 @@
                 </div>
 
                 <span class="ms-auto">›</span>
+
               </div>
+
             }
+
           </div>
 
+
           <div class="col-md-7">
+
             @if (selectedAlbum) {
+
               <div class="song-panel">
+
                 <div class="selected-album-header">
-                  <img [src]="selectedAlbum.cover" [alt]="selectedAlbum.name" />
+
+                  <img [src]="selectedAlbum.cover"
+                       [alt]="selectedAlbum.name" />
 
                   <div>
                     <span>SELECTED ALBUM</span>
                     <h3>{{ selectedAlbum.name }}</h3>
                     <small>{{ selectedAlbum.year }}</small>
                   </div>
+
                 </div>
 
                 <hr />
@@ -311,9 +295,14 @@
                 <h5 class="mb-3">Album Songs</h5>
 
                 @for (song of selectedAlbum.songs; track song.id) {
+
                   <div class="song-item">
-                    <button class="song-play" (click)="playSong(song)">
+
+                    <button class="song-play"
+                            (click)="playSong(song)">
+
                       {{ currentSong?.id === song.id && isPlaying ? '⏸' : '▶' }}
+
                     </button>
 
                     <div class="song-info">
@@ -325,82 +314,83 @@
                       {{ song.duration }}
                     </span>
 
-                    <button class="favorite-btn" (click)="toggleFavorite(song)">
+                    <button class="favorite-btn"
+                            (click)="toggleFavorite(song)">
+
                       {{ isFavorite(song) ? '❤️' : '🤍' }}
+
                     </button>
+
                   </div>
+
                 }
+
               </div>
+
             }
+
           </div>
+
         </div>
+
       </section>
+
     }
+
 
     <!-- FAVORITES SECTION -->
     @if (currentSection === 'Favorites') {
-      <section class="content-section">
-        <h2>My Favorite Songs ❤️</h2>
 
+      <section class="content-section">
+
+        <h2>My Favorite Songs ❤️</h2>
         <p class="text-muted">Your personal BTS playlist.</p>
 
         @for (song of favoriteSongs; track song.id) {
+
           <div class="song-item">
-            <button class="song-play" (click)="playSong(song)">▶</button>
+
+            <button class="song-play"
+                    (click)="playSong(song)">
+              ▶
+            </button>
 
             <div class="song-info">
               <h6>{{ song.title }}</h6>
             </div>
 
-            <button class="favorite-btn" (click)="toggleFavorite(song)">❤️</button>
+            <button class="favorite-btn"
+                    (click)="toggleFavorite(song)">
+              ❤️
+            </button>
+
           </div>
+
         }
 
         @if (favoriteSongs.length === 0) {
+
           <div class="empty-message">
             No favorites yet. Explore albums and add your favorite songs! 💜
           </div>
+
         }
+
       </section>
+
     }
+
   </main>
 
-  <!-- MUSIC PLAYER -->
-  <footer class="music-player">
-    <div class="playing-info">
-      <div class="playing-icon">💜</div>
+  <!-- FOOTER COMPONENT -->
+  <app-footer
+    [currentSong]="currentSong"
+    [selectedAlbum]="selectedAlbum"
+    [isPlaying]="isPlaying"
+    (previous)="previousSong()"
+    (next)="nextSong()"
+    (playToggle)="togglePlay()"
+    (songEnded)="onSongEnded()">
+  </app-footer>
 
-      <div>
-        <h6>
-          {{ currentSong?.title || 'Welcome to BTS World' }}
-        </h6>
-
-        <small>
-          {{ selectedAlbum?.name || 'Select your favorite song' }}
-        </small>
-      </div>
-    </div>
-
-    <div class="player-controls">
-      <div class="controls">
-        <button (click)="previousSong()">⏮</button>
-
-        <button class="main-play" (click)="togglePlay()">
-          {{ isPlaying ? '⏸' : '▶' }}
-        </button>
-
-        <button (click)="nextSong()">⏭</button>
-      </div>
-
-      <div class="equalizer" [class.playing]="isPlaying">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-    </div>
-
-    <audio #audioPlayer (ended)="onSongEnded()"></audio>
-  </footer>
 </div>

@@ -1228,3 +1228,148 @@ body {
     gap: 5px;
   }
 }
+
+
+/* =========================================
+   BTS MEMBERS GRID - FINAL RESPONSIVE FIX
+   Added to keep Home and Members cards consistent
+========================================= */
+
+.members-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+}
+
+.member-card {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  text-align: center;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.member-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-color);
+  box-shadow: 0 10px 26px rgba(168, 85, 233, 0.16);
+}
+
+.member-image {
+  position: relative;
+  width: 100%;
+  height: 270px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface-secondary);
+}
+
+.member-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.5s ease;
+}
+
+.member-card:hover .member-image img {
+  transform: scale(1.05);
+}
+
+.member-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 34px;
+  background: var(--accent-color);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.member-card:hover .member-overlay {
+  opacity: 0.28;
+}
+
+.member-details {
+  padding: 12px 5px 5px;
+}
+
+.member-details h5 {
+  margin: 0 0 5px;
+  color: var(--heading-color);
+  font-weight: 700;
+}
+
+.member-details p,
+.member-details small {
+  display: block;
+  margin: 0;
+  color: var(--muted-color);
+}
+
+.member-badge {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  color: var(--accent-light);
+  background: var(--accent-soft);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+/* Desktop: three columns */
+@media (min-width: 1200px) {
+  .home-members-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .all-members-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Tablet: two columns */
+@media (max-width: 991px) {
+  .members-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .member-image { height: 230px; }
+}
+
+/* Mobile: two columns */
+@media (max-width: 767px) {
+  .members-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .member-image { height: 190px; }
+  .member-card { padding: 8px; }
+  .member-details { padding-top: 9px; }
+  .member-details h5 { font-size: 14px; }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .members-grid { gap: 9px; }
+  .member-image { height: 155px; }
+  .member-details h5 { font-size: 13px; }
+  .member-details p, .member-details small { font-size: 11px; }
+  .member-badge { font-size: 9px; padding: 4px 8px; }
+}
+
+/* Very narrow phones */
+@media (max-width: 350px) {
+  .members-grid { grid-template-columns: 1fr; }
+  .member-image { height: 240px; }
+}
