@@ -1,0 +1,37 @@
+
+<div class="app-wrapper"
+     [attr.data-theme]="currentTheme"
+     [attr.data-mode]="appearanceMode">
+
+  <!-- SIDEBAR -->
+  <app-sidebar></app-sidebar>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <!-- HEADER -->
+    <app-header
+      [themeOptions]="themeOptions"
+      [currentTheme]="currentTheme"
+      [appearanceMode]="appearanceMode"
+      [searchText]="searchText"
+      (themeChange)="setTheme($event)"
+      (appearanceToggle)="toggleAppearance()"
+      (searchTextChange)="updateSearch($event)">
+    </app-header>
+    <!-- ROUTER CONTENT -->
+    <div class="page-content">
+      <router-outlet></router-outlet>
+    </div>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <app-footer
+    (previous)="onPrevious()"
+    (next)="onNext()"
+    (playToggle)="onPlayToggle()"
+    (songEnded)="onSongEnded()">
+  </app-footer>
+
+</div>

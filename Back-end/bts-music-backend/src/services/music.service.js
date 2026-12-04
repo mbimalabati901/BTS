@@ -1,6 +1,10 @@
 
 // src/services/music.service.js
 
+// ===================================
+// 1. MEMBERS STATIC DATA
+// ===================================
+
 const members = [
   {
     name: 'RM',
@@ -39,6 +43,10 @@ const members = [
   }
 ];
 
+// ===================================
+// 2. ALBUMS STATIC DATA
+// ===================================
+
 const albums = [
   {
     id: 1,
@@ -54,6 +62,7 @@ const albums = [
       { id: 6, title: 'BTS Cypher Pt.3: Killer', duration: '4:28', audioUrl: 'assets/audio/cypher-3.mp3' }
     ]
   },
+
   {
     id: 2,
     name: 'The Most Beautiful Moment in Life: Young Forever',
@@ -68,6 +77,7 @@ const albums = [
       { id: 12, title: 'Young Forever', duration: '2:51', audioUrl: 'assets/audio/young-forever.mp3' }
     ]
   },
+
   {
     id: 3,
     name: 'Wings',
@@ -83,6 +93,7 @@ const albums = [
       { id: 19, title: 'Lost', duration: '4:01', audioUrl: 'assets/audio/lost.mp3' }
     ]
   },
+
   {
     id: 4,
     name: 'Love Yourself: Answer',
@@ -98,6 +109,7 @@ const albums = [
       { id: 26, title: 'Answer: Love Myself', duration: '4:11', audioUrl: 'assets/audio/love-myself.mp3' }
     ]
   },
+
   {
     id: 5,
     name: 'Map of the Soul: 7',
@@ -113,6 +125,7 @@ const albums = [
       { id: 33, title: 'We Are Bulletproof: The Eternal', duration: '4:21', audioUrl: 'assets/audio/bulletproof-eternal.mp3' }
     ]
   },
+
   {
     id: 6,
     name: 'BE',
@@ -128,6 +141,7 @@ const albums = [
       { id: 40, title: 'Dynamite', duration: '3:19', audioUrl: 'assets/audio/dynamite.mp3' }
     ]
   },
+
   {
     id: 7,
     name: 'Proof',
@@ -144,31 +158,25 @@ const albums = [
   }
 ];
 
-// Get all BTS members
-const getAllMembers = () => {
-  return members;
-};
+// ===================================
+// 3. API SERVICE METHODS
+// ===================================
 
-// Get all albums with their songs
-const getAllAlbums = () => {
-  return albums;
-};
+const getAllMembers = () => members;
 
-// Get one album by ID
-const getAlbumById = (id) => {
-  return albums.find(album => album.id === Number(id));
-};
+const getAllAlbums = () => albums;
 
-// Get all songs from all albums
-const getAllSongs = () => {
-  return albums.flatMap(album =>
+const getAlbumById = (id) =>
+  albums.find(album => album.id === Number(id));
+
+const getAllSongs = () =>
+  albums.flatMap(album =>
     album.songs.map(song => ({
       ...song,
       albumId: album.id,
       albumName: album.name
     }))
   );
-};
 
 module.exports = {
   getAllMembers,

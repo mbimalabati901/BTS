@@ -1,0 +1,113 @@
+<!-- HERO SECTION -->
+<section class="hero-section">
+  <div class="hero-content">
+    <span class="hero-tag"> ✨ BTS MUSIC UNIVERSE </span>
+
+    <h1>
+      Welcome to the
+      <span>Purple World</span>
+    </h1>
+
+    <p>
+      Seven members, one dream, countless memories. Let's explore the music that connects us
+      forever.
+    </p>
+
+    <button class="explore-btn" (click)="exploreAlbums()">Explore Albums →</button>
+  </div>
+
+  <div class="hero-decoration">
+    <span>💜</span>
+    <span>✨</span>
+    <span>🌙</span>
+  </div>
+</section>
+
+<!-- STATISTICS -->
+<div class="row g-3 stats-row">
+  <div class="col-md-4">
+    <div class="stat-card">
+      <span>👑</span>
+      <div>
+        <h3>{{ members.length }}</h3>
+        <p>BTS Members</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="stat-card">
+      <span>💿</span>
+      <div>
+        <h3>{{ albums.length }}</h3>
+        <p>Featured Albums</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="stat-card">
+      <span>🎧</span>
+      <div>
+        <h3>{{ totalSongs }}</h3>
+        <p>Featured Songs</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOME MEMBERS -->
+<section class="content-section">
+  <div class="section-heading">
+    <div>
+      <h2>Meet The Legends 💜</h2>
+      <p>Seven unique talents, one incredible group.</p>
+    </div>
+    <span class="section-count">OT7</span>
+  </div>
+
+  <div class="members-grid home-members-grid">
+    @for (member of members; track member.name) {
+      <article class="member-card">
+        <div class="member-image">
+          <img [src]="member.image" [alt]="member.name" loading="lazy" />
+          <div class="member-overlay">
+            <span>💜</span>
+          </div>
+        </div>
+        <div class="member-details">
+          <h5>{{ member.name }}</h5>
+          <small>{{ member.role }}</small>
+        </div>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- HOME ALBUMS -->
+<section class="content-section">
+  <div class="section-heading">
+    <div>
+      <h2>Featured Albums 🎵</h2>
+      <p>Explore BTS musical memories.</p>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    @for (album of albums; track album.id) {
+      <div class="col-6 col-md-4 col-xl-3">
+        <div class="album-card" (click)="openAlbum(album)">
+          <div class="album-cover">
+            <img [src]="album.cover" [alt]="album.name" />
+
+            <div class="album-play">▶</div>
+          </div>
+
+          <h6>{{ album.name }}</h6>
+
+          <small> {{ album.year }} • {{ album.songs.length }} featured tracks </small>
+        </div>
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,35 @@
+<header class="top-navbar">
+  <div class="navbar-title">
+    <h2>BTS Music Dashboard 💜</h2>
+  </div>
+  <div class="navbar-actions d-flex align-items-center flex-wrap gap-2">
+    <div class="theme-switcher d-inline-flex align-items-center">
+      @for (theme of themeOptions; track theme.id) {
+        <button
+          type="button"
+          class="theme-btn"
+          [class.active]="currentTheme === theme.id"
+          [style.backgroundColor]="theme.color"
+          [title]="theme.name"
+          (click)="setTheme(theme.id)"
+        ></button>
+      }
+    </div>
+    <button
+      type="button"
+      class="mode-toggle d-inline-flex align-items-center justify-content-center"
+      (click)="toggleAppearance()"
+    >
+      {{ appearanceMode === 'dark' ? '☀️' : '🌙' }}
+    </button>
+
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Search members, albums..."
+        [ngModel]="searchText"
+        (ngModelChange)="updateSearch($event)"
+      />
+    </div>
+  </div>
+</header>

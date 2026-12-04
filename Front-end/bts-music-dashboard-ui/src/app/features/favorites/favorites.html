@@ -1,0 +1,103 @@
+
+<section class="content-section favorites-section">
+
+  <!-- PAGE HEADER -->
+  <div class="favorites-header mb-4">
+    <div>
+      <span class="favorites-label">YOUR COLLECTION</span>
+      <h2 class="favorites-title">
+        My Favorite Songs <span>💜</span>
+      </h2>
+      <p class="favorites-subtitle">
+        All your favorite BTS songs in one place.
+      </p>
+    </div>
+
+    <div class="favorites-count">
+      <span class="count-icon">♥</span>
+      <div>
+        <h4>{{ favoriteSongs().length }}</h4>
+        <small>Favorite Songs</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAVORITE SONG LIST -->
+  @if (favoriteSongs().length > 0) {
+
+    <div class="favorites-list">
+
+      @for (song of favoriteSongs(); track song.id; let i = $index) {
+
+        <div class="favorite-song-card"
+             [style.animationDelay]="(i * 70) + 'ms'">
+
+          <!-- SONG NUMBER -->
+          <div class="song-number">
+            {{ (i + 1).toString().padStart(2, '0') }}
+          </div>
+
+          <!-- SONG ARTWORK -->
+          <div class="favorite-song-art">
+            <span>🎵</span>
+          </div>
+
+          <!-- SONG DETAILS -->
+          <div class="favorite-song-info">
+            <h6>{{ song.title }}</h6>
+            <p>BTS</p>
+          </div>
+
+          <!-- DURATION -->
+          <div class="favorite-song-duration">
+            {{ song.duration || '--:--' }}
+          </div>
+
+          <!-- PLAY BUTTON -->
+          <button
+            type="button"
+            class="favorite-play-btn"
+            title="Play song"
+            (click)="playSong(song)">
+            ▶
+          </button>
+
+          <!-- REMOVE FAVORITE -->
+          <button
+            type="button"
+            class="favorite-remove-btn"
+            title="Remove from favorites"
+            (click)="toggleFavorite(song)">
+            ♥
+          </button>
+
+        </div>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <!-- EMPTY STATE -->
+    <div class="favorites-empty">
+
+      <div class="empty-heart">💜</div>
+
+      <h3>No Favorites Yet!</h3>
+
+      <p>
+        Your favorite BTS songs will appear here.
+        Explore your albums and tap the heart icon
+        to add songs to your collection.
+      </p>
+
+      <div class="empty-decoration">
+        ♪ &nbsp; ♫ &nbsp; ♪
+      </div>
+
+    </div>
+
+  }
+
+</section>
