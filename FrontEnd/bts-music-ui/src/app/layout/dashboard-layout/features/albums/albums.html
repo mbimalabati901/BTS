@@ -1,0 +1,151 @@
+
+<section class="content-section">
+
+  <!-- SECTION HEADING -->
+  <div class="section-heading">
+
+    <div>
+      <h2>BTS Album Library 💿</h2>
+      <p>Select an album to explore its songs.</p>
+    </div>
+  </div>
+  <div class="album-search mb-3">
+
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Search albums or songs..."
+      [(ngModel)]="searchText">
+
+  </div>
+  <div class="row g-3">
+    <div class="col-md-5">
+      <div class="album-library">
+        @for (album of filteredAlbums; track album.id) {
+          <div
+            class="library-album"
+            [class.selected]="selectedAlbum?.id === album.id"
+            (click)="selectAlbum(album)">
+
+            <img
+              [src]="album.cover"
+              [alt]="album.name">
+
+            <div>
+              <h6>{{ album.name }}</h6>
+
+              <small>{{ album.year }}</small>
+            </div>
+
+            <span class="ms-auto">›</span>
+
+          </div>
+
+        }
+
+        @if (filteredAlbums.length === 0) {
+
+          <p class="empty-message">
+            No matching albums found.
+          </p>
+
+        }
+      </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE: SONG DETAILS -->
+    <div class="col-md-7">
+
+      @if (selectedAlbum) {
+
+        <div class="song-panel">
+
+          <!-- SELECTED ALBUM HEADER -->
+          <div class="selected-album-header">
+
+            <img
+              [src]="selectedAlbum.cover"
+              [alt]="selectedAlbum.name">
+
+            <div>
+
+              <span>SELECTED ALBUM</span>
+
+              <h3>{{ selectedAlbum.name }}</h3>
+
+              <small>{{ selectedAlbum.year }}</small>
+
+            </div>
+
+          </div>
+
+
+          <hr>
+
+
+          <!-- SONG LIST HEADING -->
+          <h5 class="mb-3">Album Songs 🎵</h5>
+
+
+          <!-- SONG ITEMS -->
+          @for (song of selectedAlbum.songs; track song.id) {
+
+            <div class="song-item">
+
+              <!-- PLAY BUTTON -->
+              <button
+                class="song-play"
+                (click)="playSong(song)">
+
+                {{ currentSong?.id === song.id && isPlaying ? '⏸' : '▶' }}
+
+              </button>
+
+
+              <!-- SONG DETAILS -->
+              <div class="song-info">
+
+                <h6>{{ song.title }}</h6>
+
+                <small>{{ selectedAlbum.name }}</small>
+
+              </div>
+
+
+              <!-- SONG DURATION -->
+              <span class="song-duration">
+                {{ song.duration }}
+              </span>
+
+
+              <!-- FAVORITE BUTTON -->
+              <button
+                class="favorite-btn"
+                (click)="toggleFavorite(song)">
+
+                {{ isFavorite(song) ? '❤️' : '🤍' }}
+
+              </button>
+
+            </div>
+
+          }
+
+        </div>
+
+      }
+      @else {
+
+        <div class="empty-message">
+          Select an album to view its songs. 💜
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>

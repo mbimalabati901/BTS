@@ -1,0 +1,72 @@
+<section class="content-section">
+  <div class="section-heading">
+    <div>
+      <h2>Meet All Seven Members 💜</h2>
+      <p>Our seven stars, forever OT7.</p>
+    </div>
+  </div>
+
+  <div class="members-grid all-members-grid">
+    @for (member of members; track member.name) {
+      <article class="member-card">
+        <div class="member-image">
+          <img [src]="member.image" [alt]="member.name" loading="lazy" />
+          <div class="member-overlay">
+            <span>💜</span>
+          </div>
+        </div>
+
+        <div class="member-details">
+          <h5>{{ member.name }}</h5>
+          <p>{{ member.role }}</p>
+          <span class="member-badge">BTS MEMBER</span>
+        </div>
+      </article>
+    }
+  </div>
+</section> 
+
+<!-- <section class="container py-4">
+
+  <h2>Meet BTS Members 💜</h2>
+
+  @if (isLoading) {
+    <p>Loading members...</p>
+  }
+
+  @if (errorMessage) {
+    <p class="text-danger">{{ errorMessage }}</p>
+  }
+
+  @if (!isLoading && members.length > 0) {
+
+    <div class="row g-4">
+
+      @for (member of members; track member.name) {
+
+        <div class="col-md-4 col-lg-3">
+
+          <div class="card h-100">
+
+            <img
+              [src]="member.image"
+              [alt]="member.name"
+              class="card-img-top"
+            />
+
+            <div class="card-body">
+              <h5>{{ member.name }}</h5>
+              <p>{{ member.role }}</p>
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+</section> -->
